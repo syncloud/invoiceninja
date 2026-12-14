@@ -5,7 +5,7 @@ cd "$DIR"
 
 SPEC=$1
 
-export PLAYWRIGHT_DOMAIN=bookworm.com
+export PLAYWRIGHT_DOMAIN=trixie.com
 export PLAYWRIGHT_APP_DOMAIN=invoiceninja.${PLAYWRIGHT_DOMAIN}
 export PLAYWRIGHT_DEVICE_USER=user
 export PLAYWRIGHT_DEVICE_PASSWORD=Password1

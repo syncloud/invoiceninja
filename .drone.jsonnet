@@ -7,13 +7,13 @@ local php = '8.3.36-fpm-bookworm';
 local nginx = '1.30.7';
 local redis = '7.0.15';
 local mariadb = '10.5.16-alpine';
-local platform = '26.08.01';
+local platform = '26.12.01';
 local platform_image(distro) = 'syncloud/platform-' + distro + ':' + platform;
 local playwright = 'mcr.microsoft.com/playwright:v1.59.1-jammy';
 local store_publisher = 'stable-346';
 local python = '3.12-slim-bookworm';
-local distro_default = 'bookworm';
-local distros = ['bookworm', 'buster'];
+local distro_default = 'trixie';
+local distros = ['trixie', 'bookworm'];
 
 local build(arch, test_ui) = [
 {
@@ -34,7 +34,7 @@ local build(arch, test_ui) = [
            },
            {
              name: 'chromium test',
-             image: platform_image('buster'),
+             image: platform_image(distro_default),
              commands: [
                './chromium/test.sh',
              ],
@@ -60,7 +60,7 @@ local build(arch, test_ui) = [
            },
            {
              name: 'php test',
-             image: platform_image('buster'),
+             image: platform_image(distro_default),
              commands: [
                './php/test.sh',
              ],
@@ -74,7 +74,7 @@ local build(arch, test_ui) = [
            },
            {
              name: 'redis test',
-             image: platform_image('buster'),
+             image: platform_image(distro_default),
              commands: [
                './redis/test.sh',
              ],
@@ -88,7 +88,7 @@ local build(arch, test_ui) = [
            },
            {
              name: 'nginx test',
-             image: platform_image('buster'),
+             image: platform_image(distro_default),
              commands: [
                './nginx/test.sh',
              ],
@@ -102,7 +102,7 @@ local build(arch, test_ui) = [
            },
            {
              name: 'mariadb test',
-             image: platform_image('buster'),
+             image: platform_image(distro_default),
              commands: [
                './mariadb/test.sh',
              ],
